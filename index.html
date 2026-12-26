@@ -24,17 +24,19 @@ th,td{border-bottom-color:#404040}
 #planImportPanel{margin:12px 0;background:#202020;border:1px solid #555;padding:12px;border-radius:8px}#planImportPanel[hidden]{display:none}.importSummary{color:#e5ef00;font-weight:700;font-size:1.05rem}.importWarning{color:#ffd780;line-height:1.4}.planDay{display:grid;grid-template-columns:38px minmax(110px,1fr) minmax(100px,1fr) minmax(100px,1fr);align-items:center;gap:8px;border-top:1px solid #444;padding:8px 0}.planDay details{grid-column:2/-1}.planDay details ol{max-height:220px;overflow:auto;margin:8px 0;color:#ddd;padding-left:24px;line-height:1.6;font-size:14px}.planDay .muted{font-size:13px}.planDay input[type=checkbox]{width:20px;height:20px}.planDay strong{font-variant-numeric:tabular-nums}.ehsGrid{display:grid;gap:10px}.ehsRow{display:grid;grid-template-columns:minmax(145px,1fr) minmax(180px,1fr) minmax(205px,1.5fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #444}.ehsRow label{margin:0}.ehsRow select,.ehsRow textarea{width:100%}.ehsRow textarea[hidden]{display:none}.ehsRow select[data-state="normal"]{color:#7bd6a6;border-color:#65d89b}.ehsRow select[data-state="event"]{color:#ffb0ab;border-color:#ff8b86}.planImportButtons{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.version{color:#bbb;font-size:13px;margin-top:4px}
 @media(max-width:680px){.ehsRow{grid-template-columns:1fr;gap:5px}.planDay{grid-template-columns:28px 1fr 1fr}.planDay .oldCount{grid-column:2/-1}.planDay details{grid-column:2/-1}}
 @media(max-width:600px){main{padding:8px}section{padding:12px}header{padding:16px}.grid{grid-template-columns:minmax(0,1fr)}input,select,textarea{font-size:16px!important}#dayButtons{overflow-x:auto;flex-wrap:nowrap}#dayButtons button{white-space:nowrap}#weekInputs .row{overflow-x:auto}#weekInputs input{min-width:68px}.planDay{overflow-wrap:anywhere}}
-</style><main><header><strong>SCRIB</strong><h1>Reporte diario de mantenimiento</h1><div class="version">Versión 2 · Plan semanal y EHS</div></header>
+.np-card{border:1px solid #aaa;border-radius:10px;padding:14px;min-width:0}.np-card h3{margin:0 0 8px}.np-card label{display:block}.np-card input[type=checkbox]{margin-right:8px}.np-card .muted{margin-top:6px}
+</style><main><header><strong>SCRIB</strong><h1>Reporte diario de mantenimiento</h1><div class="version">Versión 4 · NP y curvas por especialidad</div></header>
 <section><div class="row"><label for="date">Fecha del reporte</label><input type="date" id="date" autocomplete="off"><button type="button" class="secondary" id="goToday">Hoy</button><button type="button" class="secondary" id="prevWeek">← Semana anterior</button><strong id="week"></strong><button type="button" class="secondary" id="nextWeek">Semana siguiente →</button></div><div id="dayButtons" class="row"></div><div class="row"><button type="button" id="importScrib">Importar Scrib con datos</button><input id="importFile" type="file" accept=".html,.htm" hidden><button type="button" id="exportCSV" class="secondary">Exportar historial CSV</button><button type="button" id="clearAll" class="secondary" hidden>Borrar todo</button><div id="storage" class="muted" role="status"></div></div><p class="muted">Abre esta misma versión en tus equipos. El historial es común y se sincroniza automáticamente al estar conectado a internet.</p></section>
-<section><h2>Programa y cumplimiento por especialidad</h2><div class="row"><div class="pie" id="pie" aria-hidden="true"></div><strong id="progress"></strong></div><div class="grid"><article style="border:1px solid #555;padding:14px;border-radius:10px"><h3>Mecánica</h3><strong id="pctmec">Sin informar</strong><label for="plan">Actividades programadas</label><textarea id="plan" rows="4" placeholder="Una actividad por línea"></textarea><div class="row"><label>Programadas <input id="target" type="number" min="0" step="1" inputmode="numeric"></label><label>Ejecutadas <input id="done" type="number" min="0" step="1" inputmode="numeric"></label></div><label for="closedPlan">Detalle ejecutadas (opcional)</label><textarea id="closedPlan" rows="2"></textarea></article><article style="border:1px solid #555;padding:14px;border-radius:10px"><h3>Eléctrica</h3><strong id="pctele">Sin informar</strong><label for="planEle">Actividades programadas</label><textarea id="planEle" rows="4" placeholder="Una actividad por línea"></textarea><div class="row"><label>Programadas <input id="targetEle" type="number" min="0" step="1" inputmode="numeric"></label><label>Ejecutadas <input id="doneEle" type="number" min="0" step="1" inputmode="numeric"></label></div><label for="closedPlanEle">Detalle ejecutadas (opcional)</label><textarea id="closedPlanEle" rows="2"></textarea></article><article style="border:1px solid #555;padding:14px;border-radius:10px"><h3>Instrumentación</h3><strong id="pctins">Sin informar</strong><label for="planIns">Actividades programadas</label><textarea id="planIns" rows="4" placeholder="Una actividad por línea"></textarea><div class="row"><label>Programadas <input id="targetIns" type="number" min="0" step="1" inputmode="numeric"></label><label>Ejecutadas <input id="doneIns" type="number" min="0" step="1" inputmode="numeric"></label></div><label for="closedPlanIns">Detalle ejecutadas (opcional)</label><textarea id="closedPlanIns" rows="2"></textarea></article><article style="border:1px solid #555;padding:14px;border-radius:10px"><h3>Lubricación</h3><strong id="pctlub">Sin informar</strong><label for="planLub">Actividades programadas</label><textarea id="planLub" rows="4" placeholder="Una actividad por línea"></textarea><div class="row"><label>Programadas <input id="targetLub" type="number" min="0" step="1" inputmode="numeric"></label><label>Ejecutadas <input id="doneLub" type="number" min="0" step="1" inputmode="numeric"></label></div><label for="closedPlanLub">Detalle ejecutadas (opcional)</label><textarea id="closedPlanLub" rows="2"></textarea></article></div></section><section><h2>Actividades no programadas</h2><label for="np">NP a ejecutar</label><textarea id="np" rows="3"></textarea><label>NP ejecutadas de la lista de la mañana</label><div id="checks"></div><label for="extra">NP adicionales ejecutadas durante el turno</label><textarea id="extra" rows="2"></textarea><div id="npSummary" class="muted"></div></section>
+<section><h2>Programa y cumplimiento por especialidad</h2><div class="row"><div class="pie" id="pie" aria-hidden="true"></div><strong id="progress"></strong></div><div class="grid"><article style="border:1px solid #555;padding:14px;border-radius:10px"><h3>Mecánica</h3><strong id="pctmec">Sin informar</strong><label for="plan">Actividades programadas</label><textarea id="plan" rows="4" placeholder="Una actividad por línea"></textarea><div class="row"><label>Programadas <input id="target" type="number" min="0" step="1" inputmode="numeric"></label><label>Ejecutadas <input id="done" type="number" min="0" step="1" inputmode="numeric"></label></div><label for="closedPlan">Detalle ejecutadas (opcional)</label><textarea id="closedPlan" rows="2"></textarea></article><article style="border:1px solid #555;padding:14px;border-radius:10px"><h3>Eléctrica</h3><strong id="pctele">Sin informar</strong><label for="planEle">Actividades programadas</label><textarea id="planEle" rows="4" placeholder="Una actividad por línea"></textarea><div class="row"><label>Programadas <input id="targetEle" type="number" min="0" step="1" inputmode="numeric"></label><label>Ejecutadas <input id="doneEle" type="number" min="0" step="1" inputmode="numeric"></label></div><label for="closedPlanEle">Detalle ejecutadas (opcional)</label><textarea id="closedPlanEle" rows="2"></textarea></article><article style="border:1px solid #555;padding:14px;border-radius:10px"><h3>Instrumentación</h3><strong id="pctins">Sin informar</strong><label for="planIns">Actividades programadas</label><textarea id="planIns" rows="4" placeholder="Una actividad por línea"></textarea><div class="row"><label>Programadas <input id="targetIns" type="number" min="0" step="1" inputmode="numeric"></label><label>Ejecutadas <input id="doneIns" type="number" min="0" step="1" inputmode="numeric"></label></div><label for="closedPlanIns">Detalle ejecutadas (opcional)</label><textarea id="closedPlanIns" rows="2"></textarea></article><article style="border:1px solid #555;padding:14px;border-radius:10px"><h3>Lubricación</h3><strong id="pctlub">Sin informar</strong><label for="planLub">Actividades programadas</label><textarea id="planLub" rows="4" placeholder="Una actividad por línea"></textarea><div class="row"><label>Programadas <input id="targetLub" type="number" min="0" step="1" inputmode="numeric"></label><label>Ejecutadas <input id="doneLub" type="number" min="0" step="1" inputmode="numeric"></label></div><label for="closedPlanLub">Detalle ejecutadas (opcional)</label><textarea id="closedPlanLub" rows="2"></textarea></article></div></section><section><h2>Actividades no programadas por especialidad</h2><div class="grid"><article class="np-card" style="border-left:5px solid #e5ef00"><h3>Mecánica</h3><label for="np">NP a ejecutar</label><textarea id="np" rows="3" placeholder="Una actividad por línea"></textarea><label>NP ejecutadas de la lista de la mañana</label><div id="checks"></div><label for="extra">NP adicionales ejecutadas durante el turno</label><textarea id="extra" rows="2"></textarea><div id="npSummary" class="muted"></div></article><article class="np-card" style="border-left:5px solid #45c9f4"><h3>Eléctrica</h3><label for="npEle">NP a ejecutar</label><textarea id="npEle" rows="3" placeholder="Una actividad por línea"></textarea><label>NP ejecutadas de la lista de la mañana</label><div id="checksEle"></div><label for="extraEle">NP adicionales ejecutadas durante el turno</label><textarea id="extraEle" rows="2"></textarea><div id="npSummaryEle" class="muted"></div></article><article class="np-card" style="border-left:5px solid #ff9b77"><h3>Instrumentación</h3><label for="npIns">NP a ejecutar</label><textarea id="npIns" rows="3" placeholder="Una actividad por línea"></textarea><label>NP ejecutadas de la lista de la mañana</label><div id="checksIns"></div><label for="extraIns">NP adicionales ejecutadas durante el turno</label><textarea id="extraIns" rows="2"></textarea><div id="npSummaryIns" class="muted"></div></article><article class="np-card" style="border-left:5px solid #c9a4ff"><h3>Lubricación</h3><label for="npLub">NP a ejecutar</label><textarea id="npLub" rows="3" placeholder="Una actividad por línea"></textarea><label>NP ejecutadas de la lista de la mañana</label><div id="checksLub"></div><label for="extraLub">NP adicionales ejecutadas durante el turno</label><textarea id="extraLub" rows="2"></textarea><div id="npSummaryLub" class="muted"></div></article></div><p id="npGrandTotal" class="muted"></p></section>
 <section><h2>Reporte EHS</h2><div class="row"><button type="button" class="secondary" id="ehsNormal">Agenda CAD completa sin novedad y sin incidentes</button><span class="muted" id="ehsStatus"></span></div><div class="ehsGrid" id="ehsGrid"></div><label for="safety">Otras observaciones EHS (opcional)</label><textarea id="safety" rows="2" placeholder="Hallazgos, medidas o gestiones adicionales"></textarea></section><section><h2>Mantenciones mayores</h2><label for="major">En curso (opcional)</label><textarea id="major" rows="2" placeholder="Equipo, estado y próximo hito"></textarea></section><section><h2>Estado diario de equipos</h2><div class="row"><strong class="equipKPI" id="equipmentKPI">—</strong><span id="equipmentNote" class="muted"></span></div><div id="equipmentGrid"></div><p class="muted">Disponibilidad = equipos operativos / 3 × 100. El porcentaje se muestra al informar los tres estados y registrar los motivos de los equipos fuera de servicio.</p></section><section><h2>Asistencia</h2><div class="row"><button type="button" class="secondary" id="copyStaff">Copiar dotación comprometida del día anterior</button><span id="copyStaffStatus" class="muted" role="status"></span></div><div class="grid"><div class="scroll"><table><thead><tr><th>Cargo</th><th>Dotación comprometida</th><th>Dotación real</th><th>Comentario breve</th></tr></thead><tbody id="staff"></tbody></table></div><div><div class="muted"><span style="color:#a4a4a4">■</span> Comprometida <span style="background:#e5ef00;color:#161616;padding:0 4px">■ Real</span></div><div class="bars" id="bars"></div><strong id="staffTotal"></strong></div></div></section>
-<section><h2>Programa semanal y avance</h2><div class="planImportButtons"><button type="button" id="loadWeeklyExcel">Cargar plan semanal Excel</button><input type="file" id="weeklyExcel" accept=".xlsx,.xlsm" hidden><span class="muted" id="planImportStatus" role="status">PPMECNE, PPELENE, PPINSNE y PPLUB · TAG y descripción por encabezado diario</span></div><div id="planImportPanel" hidden><p id="planImportWarning" class="importWarning"></p><strong id="planImportSummary" class="importSummary"></strong><div id="planDays"></div><div class="planImportButtons"><button type="button" id="applyWeeklyExcel">Cargar días seleccionados</button><button type="button" id="cancelWeeklyExcel" class="secondary">Cancelar</button></div><p class="muted">No se sube ni se almacena el Excel. Solo se sincronizan las actividades y sus cantidades. Los días que ya tienen programa se dejan sin seleccionar para evitar reemplazos accidentales.</p></div><p class="muted">Los cambios se guardan automáticamente. Deja en blanco los días sin datos y usa 0 cuando no haya actividades.</p><form id="weekForm"><div id="weekInputs" class="row"></div><button type="submit">Guardar programa semanal</button><span id="weekStatus" class="muted" role="status"></span></form><h2 style="margin-top:20px">Acumulado semanal</h2><canvas id="weekChart" width="1824" height="524" style="width:100%;display:block;margin:12px 0" aria-label="Curva del plan y avance real, y barras diarias de no programadas y total acumulado al corte"></canvas><div id="weeklyTotals"></div><div class="scroll"><table><thead><tr><th>Día</th><th>Mecánica<br>Ejec./plan · %</th><th>Eléctrica<br>Ejec./plan · %</th><th>Instrumentación<br>Ejec./plan · %</th><th>Lubricación<br>Ejec./plan · %</th><th>Programadas</th><th>Ejecutadas</th><th>Cumplimiento</th><th>NP ejecutadas</th><th>Dotación real / compr.</th><th>Equipos operativos</th><th>Disponibilidad</th></tr></thead><tbody id="weekly"></tbody></table></div></section>
+<section><h2>Programa semanal y avance</h2><div class="planImportButtons"><button type="button" id="loadWeeklyExcel">Cargar plan semanal Excel</button><input type="file" id="weeklyExcel" accept=".xlsx,.xlsm" hidden><span class="muted" id="planImportStatus" role="status">PPMECNE, PPELENE, PPINSNE y PPLUB · TAG y descripción por encabezado diario</span></div><div id="planImportPanel" hidden><p id="planImportWarning" class="importWarning"></p><strong id="planImportSummary" class="importSummary"></strong><div id="planDays"></div><div class="planImportButtons"><button type="button" id="applyWeeklyExcel">Cargar días seleccionados</button><button type="button" id="cancelWeeklyExcel" class="secondary">Cancelar</button></div><p class="muted">No se sube ni se almacena el Excel. Solo se sincronizan las actividades y sus cantidades. Los días que ya tienen programa se dejan sin seleccionar para evitar reemplazos accidentales.</p></div><p class="muted">Los cambios se guardan automáticamente. Deja en blanco los días sin datos y usa 0 cuando no haya actividades.</p><form id="weekForm"><div id="weekInputs" class="row"></div><button type="submit">Guardar programa semanal</button><span id="weekStatus" class="muted" role="status"></span></form><h2 style="margin-top:20px">Acumulado semanal</h2><canvas id="weekChart" width="1824" height="524" style="width:100%;display:block;margin:12px 0" aria-label="Proyección y cuatro curvas de cumplimiento semanal, barras apiladas de NP con color por especialidad"></canvas><div id="weeklyTotals"></div><div class="scroll"><table><thead><tr><th>Día</th><th>Mecánica<br>Ejec./plan · %</th><th>Eléctrica<br>Ejec./plan · %</th><th>Instrumentación<br>Ejec./plan · %</th><th>Lubricación<br>Ejec./plan · %</th><th>Programadas</th><th>Ejecutadas</th><th>Cumplimiento</th><th>NP ejecutadas (M / E / I / L)</th><th>Dotación real / compr.</th><th>Equipos operativos</th><th>Disponibilidad</th></tr></thead><tbody id="weekly"></tbody></table></div></section>
 <section><div class="row"><label for="phase">Informe</label><select id="phase"><option>Inicio</option><option>Cierre</option></select><button id="generate">Generar informe</button></div><div role="status" id="message"></div><div id="preview" hidden><div class="row"><button id="download">Descargar PNG</button><button id="share">Compartir imagen</button></div><img id="report" alt="Lámina del reporte diario"></div></section>
 </main><script>
 const by = id => document.getElementById(id);
 const roles = ['Mecánicos','Operadores','Lubricador','Eléctricos','Instrumentistas','Pañolero','EHS','Jefe de área','Jefe de turno','SPOT Eléctrico','SPOT Mecánico'];
 const disciplines=[{"label":"Mecánica","key":"mec","sheet":"PPMECNE","plan":"plan","target":"target","done":"done","closed":"closedPlan"},{"label":"Eléctrica","key":"ele","sheet":"PPELENE","plan":"planEle","target":"targetEle","done":"doneEle","closed":"closedPlanEle"},{"label":"Instrumentación","key":"ins","sheet":"PPINSNE","plan":"planIns","target":"targetIns","done":"doneIns","closed":"closedPlanIns"},{"label":"Lubricación","key":"lub","sheet":"PPLUB","plan":"planLub","target":"targetLub","done":"doneLub","closed":"closedPlanLub"}];
-const ids=[...disciplines.flatMap(g=>[g.plan,g.target,g.done,g.closed]),'np','extra','safety','major'];
+const npGroups=[{"label":"Mecánica","key":"mec","color":"#e5ef00","suffix":""},{"label":"Eléctrica","key":"ele","color":"#45c9f4","suffix":"Ele"},{"label":"Instrumentación","key":"ins","color":"#ff9b77","suffix":"Ins"},{"label":"Lubricación","key":"lub","color":"#c9a4ff","suffix":"Lub"}].map(g=>({...g,np:'np'+g.suffix,extra:'extra'+g.suffix,checked:'checked'+g.suffix,checks:'checks'+g.suffix,summary:'npSummary'+g.suffix}));
+const ids=[...disciplines.flatMap(g=>[g.plan,g.target,g.done,g.closed]),...npGroups.flatMap(g=>[g.np,g.extra]),'safety','major'];
 const dayMs = 86400000;
 const anchor = Date.UTC(2026,10,19);
 const iso = ms => new Date(ms).toISOString().slice(0,10);
@@ -88,10 +90,11 @@ function refreshEHS(){
  by('ehsStatus').textContent=missing.length?'Faltan comentarios: '+missing.map(x=>x.name).join(', '):reported===3?'EHS completo':reported+'/3 estados informados';
  ehsItems.forEach(item=>{const state=ehsState(current,item),select=by(item.key+'State'),comment=by(item.key+'Comment');select.dataset.state=state.state;comment.hidden=state.state!=='event';comment.required=!comment.hidden;});
 }
-const empty = () => ({ehsAgenda:blankEHS(),ehsEquipment:blankEHS(),ehsPeople:blankEHS(),equipment0:blankEquipment(),equipment1:blankEquipment(),equipment2:blankEquipment(),...Object.fromEntries(disciplines.flatMap(g=>[g.plan,g.target,g.done,g.closed]).map(k=>[k,''])),np:'',extra:'',safety:'',major:'',comments:[],checked:[],soldadores:null,staff:roles.map(()=>['',''])});
+const empty = () => ({ehsAgenda:blankEHS(),ehsEquipment:blankEHS(),ehsPeople:blankEHS(),equipment0:blankEquipment(),equipment1:blankEquipment(),equipment2:blankEquipment(),...Object.fromEntries(disciplines.flatMap(g=>[g.plan,g.target,g.done,g.closed]).map(k=>[k,''])),...Object.fromEntries(npGroups.flatMap(g=>[[g.np,''],[g.extra,''],[g.checked,[]]])),safety:'',major:'',comments:[],soldadores:null,staff:roles.map(()=>['',''])});
 const lubricatorIndex = roles.indexOf('Lubricador');
 function normalize(record,legacy=false) {
   const copy = {...empty(), ...record};
+  for(const g of npGroups){if(!Array.isArray(copy[g.checked]))copy[g.checked]=[];}
   for(const g of disciplines){const count=countPlanned(copy[g.plan]);if(count)copy[g.target]=String(count);}
   while(copy.staff.length<roles.length) copy.staff.push(['','']);
   for(const [key,value] of Object.entries(copy.staffCells||{})){const [i,j]=key.split('-').map(Number);if(copy.staff[i]&&[0,1].includes(j)) copy.staff[i][j]=value;}
@@ -122,7 +125,8 @@ function equipmentRefresh(){
 let current = empty();
 let file = null;
 let url = null;
-const actualNP = data => [...new Set([...(data.checked || []).filter(item=>lines(data.np).includes(item)),...lines(data.extra)])];
+const actualGroupNP=(data,g)=>[...new Set([...(Array.isArray(data?.[g.checked])?data[g.checked]:[]).filter(item=>lines(data?.[g.np]).includes(item)),...lines(data?.[g.extra])])];
+const actualNP=data=>npGroups.flatMap(g=>actualGroupNP(data,g));
 function countStaff(data) {
   return [0,1].map(index => {
     const values = data.staff.map(pair=>number(pair[index])).filter(value=>value!==null);
@@ -136,23 +140,17 @@ function invalidate() {
   by('preview').hidden = true;
   by('message').textContent = '';
 }
-function renderChecks() {
-  const root = by('checks');
-  root.replaceChildren();
-  const items = lines(current.np);
-  if (!items.length) root.textContent = 'Sin NP cargadas al inicio.';
-  items.forEach(item => {
-    const label = document.createElement('label');
-    const box = document.createElement('input');
-    box.type = 'checkbox';
-    box.checked = current.checked.includes(item);
-    box.onchange = () => {
-      current.checked = box.checked ? [...current.checked,item] : current.checked.filter(value=>value!==item);
-      save('checked');
-    };
-    label.append(box,item);
-    root.append(label);
+function renderChecks(group=null) {
+ for(const g of group?[group]:npGroups){
+  const root=by(g.checks);root.replaceChildren();
+  const items=lines(current[g.np]);
+  if(!items.length)root.textContent='Sin NP cargadas al inicio.';
+  items.forEach(item=>{
+   const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=current[g.checked].includes(item);box.disabled=!ready||mutating;
+   box.onchange=()=>{current[g.checked]=box.checked?[...current[g.checked],item]:current[g.checked].filter(v=>v!==item);save(g.checked);};
+   label.append(box,item);root.append(label);
   });
+ }
 }
 function disciplineStats(data,g){
  const target=number(data?.[g.target]),done=number(data?.[g.done]);
@@ -171,7 +169,8 @@ function refresh() {
  by('pie').style.background=pct===null?'#ddd':'conic-gradient(#d7e300 '+pct+'%,#ddd 0)';
  by('progress').textContent='General: '+(done??'—')+' / '+(target??'—')+' · '+(pct===null?'Pendiente de informar':pctText(pct))+' · '+known+'/4 planes';
  for(const g of disciplines){const a=disciplineStats(current,g);by('pct'+g.key).textContent=(a.done??'—')+' / '+(a.target??'—')+' · '+(a.target===0?'Sin actividades':a.pct===null?'Pendiente':pctText(a.pct));}
-  by('npSummary').textContent = lines(current.np).length+' NP al inicio · '+actualNP(current).length+' NP ejecutadas';
+  for(const g of npGroups)by(g.summary).textContent=lines(current[g.np]).length+' NP al inicio · '+actualGroupNP(current,g).length+' NP ejecutadas';
+  by('npGrandTotal').textContent='Total de las cuatro especialidades: '+npGroups.reduce((n,g)=>n+lines(current[g.np]).length,0)+' NP al inicio · '+actualNP(current).length+' NP ejecutadas';
   const max = Math.max(1,...current.staff.flat().map(value=>number(value)||0));
   by('bars').replaceChildren(...roles.map((role,index)=>{
     const row=document.createElement('div');
@@ -199,61 +198,62 @@ function weeklyPlan(date,group=null){
  }
  return {target:known?target:null,done:executed?done:null,days,pct:known===groups.length*7&&executed&&target>0?done/target*100:null,known};
 }
-function curveData(date) {
-  const {start}=period(date);
-  const cutoff=readDate(date);
-  let plan=0,real=0,hasPlan=false,hasReal=false;
-  return Array.from({length:7},(_,i)=>{
-    const day=start+i*dayMs;
-    const data=history[iso(day)];
-    const {target,done}=dailyTotals(data);
-    if(target!==null){plan+=target;hasPlan=true;}
-    if(day<=cutoff && done!==null){real+=done;hasReal=true;}
-    const np=day<=cutoff?(data?actualNP(data).length:0):null;
-    return {label:['Jue','Vie','Sáb','Dom','Lun','Mar','Mié'][i],
-      plan:hasPlan?plan:null,real:day<=cutoff && hasReal?real:null,np};
+function curveData(date){
+ const {start}=period(date),cutoff=readDate(date);
+ const week=disciplines.map(g=>weeklyPlan(date,g));
+ const total=weeklyPlan(date);let projected=0;
+ const executed=disciplines.map(()=>0),seen=disciplines.map(()=>false);
+ return Array.from({length:7},(_,i)=>{
+  const day=start+i*dayMs,d=history[iso(day)];const a=dailyTotals(d);
+  projected+=a.target??0;
+  const real=disciplines.map((g,j)=>{
+   const p=disciplineStats(d,g);
+   if(day<=cutoff&&p.done!==null){executed[j]+=p.done;seen[j]=true;}
+   return day<=cutoff&&seen[j]&&week[j].known===7&&week[j].target>0?executed[j]/week[j].target*100:null;
   });
+  return {label:['Jue','Vie','Sáb','Dom','Lun','Mar','Mié'][i],projection:total.known===28&&total.target>0?projected/total.target*100:null,real,np:day<=cutoff?npGroups.map(g=>actualGroupNP(d,g).length):null};
+ });
 }
-function drawWeekChart(ctx,x,y,date) {
-  const data=curveData(date);
-  const yellow='#e5ef00';
-  function label(value,left,top,color='#f5f5ef',size=17){
-    ctx.fillStyle=color;ctx.font=size+'px system-ui';ctx.fillText(value,x+left,y+top);
-  }
-  function box(left,top,width,height,color){ctx.fillStyle=color;ctx.fillRect(x+left,y+top,width,height);}
-  function panel(left,title,series,columns) {
-    const w=446, baseline=220, top=80;
-    box(left,0,w,262,'#242424');
-    label(title,left+18,30,'#f5f5ef',21);
-    const maximum=Math.max(1,...series.flatMap(item=>data.map(day=>day[item.key]??0)));
-    const topValue=Math.ceil(maximum/2)*2;
-    const plotX=i=>left+58+i*60;
-    const plotY=value=>baseline-value/topValue*(baseline-top);
-    [0,topValue/2,topValue].forEach(value=>{
-      box(left+48,plotY(value),382,1,'#4a4a4a');
-      label(String(value),left+10,plotY(value)+5,'#d3d3cb',15);
-    });
-    data.forEach((day,i)=>label(day.label,plotX(i)-12,247,'#d3d3cb',16));
-    series.forEach((item,index)=>{
-      label(item.label,left+18+index*185,59,item.color,16);
-      const points=data.flatMap((day,i)=>day[item.key]===null?[]:[[plotX(i),plotY(day[item.key]),day[item.key]]]);
-      if(columns){
-        points.forEach(([px,py,value])=>{
-          box(px-12,py,24,baseline-py,item.color);
-          label(String(value),px-7,py-7,item.color,15);
-        });
-      }else if(points.length){
-        ctx.beginPath();ctx.strokeStyle=item.color;ctx.lineWidth=3;
-        ctx.setLineDash(index===0?[8,5]:[]);
-        points.forEach(([px,py],i)=>i?ctx.lineTo(x+px,y+py):ctx.moveTo(x+px,y+py));
-        ctx.stroke();ctx.setLineDash([]);
-        points.forEach(([px,py])=>{ctx.beginPath();ctx.fillStyle=item.color;ctx.arc(x+px,y+py,4,0,Math.PI*2);ctx.fill();});
-      }
-    });
-  }
-  panel(0,'Avance acumulado del programa',[{key:'plan',label:'Plan acumulado',color:'#c1c1b9'},{key:'real',label:'Ejecutadas al corte',color:yellow}],false);
-  const npTotal=data.reduce((sum,day)=>sum+(day.np??0),0);
-  panel(466,'NP ejecutadas por día',[{key:'np',label:'Total acumulado al corte: '+npTotal+' NP',color:yellow}],true);
+function drawWeekChart(ctx,x,y,date){
+ const data=curveData(date);
+ function label(v,l,t,color='#f5f5ef',size=17,bold=false){ctx.fillStyle=color;ctx.font=(bold?'700 ':'')+size+'px system-ui';ctx.fillText(String(v),x+l,y+t);}
+ function box(l,t,w,h,color){ctx.fillStyle=color;ctx.fillRect(x+l,y+t,w,h);}
+ const W=446,baseline=224,top=94,plotX=(left,i)=>left+58+i*60;
+ const maxPct=Math.max(100,...data.flatMap(d=>d.real.map(v=>v??0)),...data.map(d=>d.projection??0));
+ const maxY=Math.ceil(maxPct/25)*25;
+ function axes(left,max,format){
+  const py=v=>baseline-v/max*(baseline-top);
+  [0,max/2,max].forEach(v=>{box(left+49,py(v),382,1,'#525252');label(format(v),left+5,py(v)+5,'#d3d3cb',13);});
+  data.forEach((d,i)=>label(d.label,plotX(left,i)-13,250,'#d3d3cb',16));
+  return py;
+ }
+ function legend(left,items){
+  const positions=[[18,53],[177,53],[18,77],[177,77],[337,53]];
+  items.forEach((e,i)=>{const [l,t]=positions[i];box(left+l,t-10,11,11,e.color);label(e.label,left+l+16,t,e.color,14,true);});
+ }
+ box(0,0,W,262,'#242424');label('Cumplimiento semanal acumulado (%)',15,28,'#f5f5ef',21,true);
+ const short=['Mecánica','Eléctrica','Instrumentación','Lubricación'];
+ const series=[{label:'Proy.',color:'#ddd',values:data.map(d=>d.projection),dash:true},...npGroups.map((g,i)=>({label:g.label,color:g.color,values:data.map(d=>d.real[i])}))];
+ legend(0,[...npGroups.map((g,i)=>({label:short[i],color:g.color})),{label:'Proy.',color:'#ddd'}]);
+ const py=axes(0,maxY,v=>Math.round(v)+'%');
+ series.forEach(item=>{
+  const points=item.values.flatMap((v,i)=>v===null?[]:[[plotX(0,i),py(v)]]);
+  if(!points.length)return;
+  ctx.beginPath();ctx.strokeStyle=item.color;ctx.lineWidth=item.dash?2.5:3.5;ctx.setLineDash(item.dash?[7,5]:[]);
+  points.forEach(([px,yy],i)=>i?ctx.lineTo(x+px,y+yy):ctx.moveTo(x+px,y+yy));ctx.stroke();ctx.setLineDash([]);
+  if(!item.dash)points.forEach(([px,yy])=>{ctx.beginPath();ctx.fillStyle=item.color;ctx.arc(x+px,y+yy,4,0,Math.PI*2);ctx.fill();});
+ });
+ const left=466,totals=data.map(d=>d.np?d.np.reduce((n,v)=>n+v,0):null),npTotal=totals.reduce((n,v)=>n+(v??0),0);
+ box(left,0,W,262,'#242424');label('NP ejecutadas por día · Total '+npTotal,left+15,28,'#f5f5ef',21,true);
+ legend(left,npGroups.map((g,i)=>({label:short[i],color:g.color})));
+ const maxNP=Math.max(2,Math.ceil(Math.max(0,...totals.map(n=>n??0))/2)*2);
+ const pyNP=axes(left,maxNP,v=>String(v));
+ data.forEach((d,i)=>{
+  if(!d.np)return;
+  let cumulative=0;const px=plotX(left,i);
+  d.np.forEach((v,j)=>{if(v>0){const base=cumulative;cumulative+=v;box(px-15,pyNP(cumulative),30,pyNP(base)-pyNP(cumulative),npGroups[j].color);if(pyNP(base)-pyNP(cumulative)>=18){ctx.textAlign='center';label(v,px,pyNP(cumulative)+(pyNP(base)-pyNP(cumulative))/2+5,'#181818',13,true);ctx.textAlign='left';}}});
+  ctx.textAlign='center';label(cumulative,px,pyNP(cumulative)-5,'#f5f5ef',14,true);ctx.textAlign='left';
+ });
 }
 function renderWeekInputs(){
  const {start}=period(by('date').value),form=by('weekInputs');form.replaceChildren();
@@ -286,14 +286,14 @@ function renderWeek() {
     const {target,done,pct}=dailyTotals(data);
     const np=data?actualNP(data).length:null;
     const [commit,real]=data?countStaff(data):[null,null];
-    npTotal+=np||0;
+    if(ms<=readDate(by('date').value))npTotal+=np||0;
     const tr=body.insertRow();
-    [display(ms),...disciplines.map(g=>{const a=disciplineStats(data,g);return (a.done??"—")+"/"+(a.target??"—")+" · "+pctText(a.pct);}),target,done,pctText(pct),np,(real??'—')+' / '+(commit??'—'),data?equipmentStats(data).operational+'/'+3:'-',data?pctText(equipmentStats(data).pct):'-'].forEach(value=>tr.insertCell().textContent=value??'—');
+    [display(ms),...disciplines.map(g=>{const a=disciplineStats(data,g);return (a.done??"—")+"/"+(a.target??"—")+" · "+pctText(a.pct);}),target,done,pctText(pct),data?npGroups.map(g=>actualGroupNP(data,g).length).join(" / ")+" · Total "+np:"—",(real??'—')+' / '+(commit??'—'),data?equipmentStats(data).operational+'/'+3:'-',data?pctText(equipmentStats(data).pct):'-'].forEach(value=>tr.insertCell().textContent=value??'—');
   }
  const a=weeklyPlan(by('date').value);
  by('weeklyTotals').replaceChildren();
  const total=document.createElement('p');total.textContent='Acumulado general al corte: '+(a.done??'—')+' / '+(a.target??'—')+' · '+pctText(a.pct)+' · '+npTotal+' NP ejecutadas';by('weeklyTotals').append(total);
- for(const g of disciplines){const w=weeklyPlan(by('date').value,g);const row=document.createElement('p');row.textContent=g.label+' · '+(w.done??'—')+' / '+(w.target??'—')+' · '+pctText(w.pct)+' semanal al corte';by('weeklyTotals').append(row);}
+ for(const g of disciplines){const w=weeklyPlan(by('date').value,g);const row=document.createElement('p');const n=npGroups.find(n=>n.key===g.key);let totalNP=0;for(let i=0;i<7;i++){const day=start+i*dayMs;if(day<=readDate(by('date').value))totalNP+=actualGroupNP(history[iso(day)],n).length;}row.textContent=g.label+' · '+(w.done??'—')+' / '+(w.target??'—')+' · '+pctText(w.pct)+' semanal al corte · '+totalNP+' NP';by('weeklyTotals').append(row);}
 }
 function load() {
   if (!by('date').value) by('date').value=today();
@@ -365,8 +365,9 @@ ids.forEach(id=>by(id).oninput=()=>{
   const {start}=period(by('date').value),input=by('weeklyTarget'+g.key+((readDate(by('date').value)-start)/dayMs));
   if(input){input.value=current[g.target];input.readOnly=by(g.target).readOnly;}
  }
- if(id==='np'){current.checked=current.checked.filter(item=>lines(current.np).includes(item));renderChecks();}
- save(...(g&&id===g.plan?[g.plan,g.target]:id==='np'?['np','checked']:[id]));
+ const n= npGroups.find(group=>group.np===id);
+ if(n){current[n.checked]=current[n.checked].filter(item=>lines(current[n.np]).includes(item));renderChecks(n);}
+ save(...(g&&id===g.plan?[g.plan,g.target]:n?[n.np,n.checked]:[id]));
 });
 by('copyStaff').onclick=()=>{
   const previousDate=iso(readDate(by('date').value)-dayMs);
@@ -594,7 +595,7 @@ function buildReport(data,date,phase) {
   const {target,done,pct}=dailyTotals(data);
   const weekly=weeklyPlan(date);
   const weeklyPct=weekly.pct;
-  const np=closure?actualNP(data):lines(data.np);
+  const npByGroup=npGroups.map(g=>({g,items:closure?actualGroupNP(data,g):lines(data[g.np])}));const npTotal=npByGroup.reduce((n,a)=>n+a.items.length,0);
   function wrap(items,maxWidth,size=23,bullet='') {
     ctx.font=size+'px system-ui';
     return items.flatMap(item=>{
@@ -621,7 +622,7 @@ function buildReport(data,date,phase) {
   const sections=[
     {title:'EHS',content:wrap(ehsReportLines(data).concat(lines(data.safety)),width-2*margin-44,23),fallback:'Sin información EHS'},
     {title:'Disponibilidad de equipos · '+(equipmentStats(data).pct===null?'Sin cálculo completo':pctText(equipmentStats(data).pct)),content:wrap(equipmentNames.map((name,i)=>{const e=data[equipmentKeys[i]]||blankEquipment();return name+': '+(e.state||'Sin informar')+(e.state==='Fuera de servicio'?' — '+(e.reason||'Motivo pendiente'):'');}),width-2*margin-44,23),fallback:'Sin equipos informados'},
-    {title:(closure?'No programadas ejecutadas':'No programadas a ejecutar')+' · '+np.length,content:wrap(np,width-2*margin-44,23,'• '),fallback:'Sin actividades registradas'}
+    ...npByGroup.map(({g,items})=>({title:(closure?'NP ejecutadas · ':'NP a ejecutar · ')+g.label+' · '+items.length,content:wrap(items,width-2*margin-44,23,'• '),fallback:'Sin actividades registradas',color:g.color}))
   ];
   for(const [title,value] of [['Mantenciones mayores en curso',data.major]]){
     const observations=lines(value);
@@ -678,7 +679,7 @@ function buildReport(data,date,phase) {
   disciplines.forEach((g,i)=>{
    const a=disciplineStats(data,g),w=weeklyPlan(date,g),baseline=446+i*46;
    fill(i%2?'#282828':'#303030',margin+6,baseline-31,width-2*margin-12,42);
-   [g.label,a.target??'—',a.done??'—',pctText(a.pct),w.target??'—',w.done??'—',pctText(w.pct)].forEach((v,j)=>text(v,xs[j],baseline,j===0?23:21,j===3||j===6?yellow:ink,j===0||j===3||j===6));
+   [g.label,a.target??'—',a.done??'—',pctText(a.pct),w.target??'—',w.done??'—',pctText(w.pct)].forEach((v,j)=>text(v,xs[j],baseline,j===0?23:21,j===0?npGroups[i].color:j===3||j===6?yellow:ink,j===0||j===3||j===6));
   });
   drawWeekChart(ctx,margin,350+groupPanelHeight,date);
   let y=646+groupPanelHeight;
@@ -686,8 +687,8 @@ function buildReport(data,date,phase) {
     const content=section.content.length?section.content:[section.fallback];
     const height=64+content.length*31;
     fill('#242424',margin,y,width-2*margin,height);
-    fill(index===0?yellow:'#606060',margin,y,4,height);
-    text(section.title,margin+22,y+35,25,index===0?yellow:ink,true);
+    fill(section.color||(index===0?yellow:'#606060'),margin,y,4,height);
+    text(section.title,margin+22,y+35,25,section.color||(index===0?yellow:ink),true);
     content.forEach((line,i)=>text(line,margin+22,y+69+i*31,23));
     y+=height+12;
   });
@@ -763,8 +764,8 @@ by('share').onclick=async()=>{
   }
 };
 by('exportCSV').onclick=()=>{
- const columns=['Fecha','Programadas','Ejecutadas','Cumplimiento programado (%)',...disciplines.flatMap(g=>[g.label+' programadas',g.label+' ejecutadas',g.label+' cumplimiento (%)']), 'NP ejecutadas','Dotación comprometida','Dotación real','Operativos','Estados informados','Disponibilidad equipos (%)',...equipmentNames.flatMap(n=>[n+' estado',n+' motivo']),...ehsItems.flatMap(n=>[n.name+' estado',n.name+' comentario'])];
- const rows=Object.entries(history).sort(([a],[b])=>a.localeCompare(b)).map(([date,d])=>{const stats=equipmentStats(d),staff=countStaff(d);const t=dailyTotals(d);return [date,t.target,t.done,t.pct??'',...disciplines.flatMap(g=>{const a=disciplineStats(d,g);return [a.target,a.done,a.pct??''];}),actualNP(d).length,...staff,stats.operational,stats.reported,stats.pct??'',...equipmentKeys.flatMap(k=>[d[k]?.state||'',d[k]?.reason||'']),...ehsItems.flatMap(n=>{const e=ehsState(d,n);return [e.state==='normal'?n.ok:e.state==='event'?n.event:'Sin informar',e.comment];})];});
+ const columns=['Fecha','Programadas','Ejecutadas','Cumplimiento programado (%)',...disciplines.flatMap(g=>[g.label+' programadas',g.label+' ejecutadas',g.label+' cumplimiento (%)']), 'NP ejecutadas',...npGroups.flatMap(g=>[g.label+' NP al inicio',g.label+' NP ejecutadas']), 'Dotación comprometida','Dotación real','Operativos','Estados informados','Disponibilidad equipos (%)',...equipmentNames.flatMap(n=>[n+' estado',n+' motivo']),...ehsItems.flatMap(n=>[n.name+' estado',n.name+' comentario'])];
+ const rows=Object.entries(history).sort(([a],[b])=>a.localeCompare(b)).map(([date,d])=>{const stats=equipmentStats(d),staff=countStaff(d);const t=dailyTotals(d);return [date,t.target,t.done,t.pct??'',...disciplines.flatMap(g=>{const a=disciplineStats(d,g);return [a.target,a.done,a.pct??''];}),actualNP(d).length,...npGroups.flatMap(g=>[lines(d[g.np]).length,actualGroupNP(d,g).length]),...staff,stats.operational,stats.reported,stats.pct??'',...equipmentKeys.flatMap(k=>[d[k]?.state||'',d[k]?.reason||'']),...ehsItems.flatMap(n=>{const e=ehsState(d,n);return [e.state==='normal'?n.ok:e.state==='event'?n.event:'Sin informar',e.comment];})];});
  const quote=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';
  const csv='\uFEFF'+[columns,...rows].map(row=>row.map(quote).join(';')).join('\r\n');
  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));link.download='Scrib_historial.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
